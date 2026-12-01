@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Game by h9ntosh — каталог игр для ПК, обзоры, скриншоты и официальные загрузки.">
+<title>Game by h9ntosh — игры для ПК</title>
+<style>
+:root{--bg:#0b1118;--panel:#121d29;--panel2:#172535;--line:#26394b;--text:#eaf2fa;--muted:#9aabba;--blue:#66c0f4;--blue2:#287eb5;--green:#a4d007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3a50 0,#0b1118 48%);color:var(--text);font:15px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b1118ed;border-bottom:1px solid #203244;backdrop-filter:blur(14px)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}.brand{font-weight:900;font-size:21px;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--blue)}.navlinks{display:flex;gap:22px;color:#bdcbd8}.navlinks a:hover{color:var(--blue)}.navright{margin-left:auto;color:var(--muted);font-size:13px}
+.hero{padding:58px 0 36px}.hero-box{border:1px solid #2c506a;border-radius:18px;overflow:hidden;padding:42px;background:linear-gradient(110deg,#18364b 0%,#12283a 48%,#111d2b 100%);position:relative;box-shadow:0 20px 60px #0005}.hero-box:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:6%;top:-170px;background:#4da6d333;filter:blur(5px)}.eyebrow{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;max-width:650px;margin:13px 0}.hero p{color:#bdcbd8;max-width:580px;margin:16px 0 25px}.primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(#75cafa,#328dc4);color:#07131d;padding:12px 19px;border-radius:7px;font-weight:800;box-shadow:0 4px 0 #1b5b83}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.stats{display:flex;gap:28px;margin-top:28px;color:#a9bdcc;font-size:13px}.stats b{color:#fff;font-size:18px;display:block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:32px 0 18px}.section-head h2{font-size:23px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}.search{flex:1;min-width:210px;position:relative}.search input{width:100%;background:#101b27;border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--text);outline:none}.search input:focus{border-color:var(--blue)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#111c28;color:#b8c8d6;border-radius:7px;padding:10px 13px;cursor:pointer}.filter.active,.filter:hover{background:#21445d;border-color:#3b789f;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.game{background:linear-gradient(150deg,#182737,#101923);border:1px solid #26394b;border-radius:12px;overflow:hidden;transition:.2s;min-width:0}.game:hover{transform:translateY(-4px);border-color:#4c8db5;box-shadow:0 14px 30px #0005}.cover{height:158px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden}.cover:before,.cover:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:210px;height:210px}.cover:after{width:145px;height:145px}.cover span{position:relative;z-index:1;filter:drop-shadow(0 8px 8px #0007)}.tag{position:absolute;top:12px;left:12px;z-index:2;background:#0b111dcc;border:1px solid #ffffff22;padding:4px 8px;border-radius:5px;font-size:10px;text-transform:uppercase;letter-spacing:.8px}.game-body{padding:15px}.game h3{margin:0 0 6px;font-size:18px}.game p{margin:0;color:var(--muted);font-size:13px;min-height:40px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #26394b;color:#9fb1c0;font-size:12px}.meta b{color:var(--green);font-size:13px}.details{border:0;background:#24445b;color:#dff2ff;padding:8px 12px;border-radius:6px;cursor:pointer}.details:hover{background:#326687}.empty{display:none;text-align:center;color:var(--muted);padding:42px;border:1px dashed var(--line);border-radius:10px}
+.info{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:42px 0}.info-card{background:#111c28;border:1px solid var(--line);border-radius:12px;padding:22px}.info-card h3{margin:0 0 8px}.info-card p,.info-card li{color:var(--muted);font-size:13px}.info-card ul{padding-left:19px;margin-bottom:0}
+footer{border-top:1px solid #203244;margin-top:48px;padding:25px 0;color:#8295a5;font-size:12px}.footerline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000b;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{width:min(520px,100%);background:#142231;border:1px solid #3b5a70;border-radius:14px;padding:24px;box-shadow:0 25px 80px #0009;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#b9c9d6;font-size:25px;cursor:pointer}.dialog h2{margin:0 35px 10px 0}.dialog p{color:#b2c2cf}.dialog .primary{margin-top:8px}.notice{font-size:12px;color:#92a5b4;margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}.navright{display:none}}
+@media(max-width:570px){.wrap{width:min(100% - 24px,1180px)}.nav{height:60px}.brand{font-size:18px}.navlinks{display:none}.hero{padding:25px 0}.hero-box{padding:28px 22px}.stats{gap:18px}.grid{grid-template-columns:1fr}.cover{height:170px}.info{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span>GAME</span> by h9ntosh</a>
+  <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#about">О сайте</a><a href="#rules">Правила</a></nav>
+  <div class="navright">ИГРЫ ДЛЯ ПК · GAME HUB</div>
+</div></header>
+<main class="wrap">
+  <section class="hero"><div class="hero-box">
+    <div class="eyebrow">ТВОЯ ИГРОВАЯ БИБЛИОТЕКА</div>
+    <h1>Открывай новые<br>миры и игры.</h1>
+    <p>Game by h9ntosh — каталог игр для ПК. Ищи интересные проекты, смотри описание и переходи на официальные страницы загрузки.</p>
+    <a class="primary" href="#catalog">Смотреть каталог <span>→</span></a>
+    <div class="stats"><div><b>PC</b>Платформа</div><div><b>FREE</b>Бесплатные проекты</div><div><b>100%</b>Ссылки на источники</div></div>
+  </div></section>
+
+  <section id="catalog">
+    <div class="section-head"><div><h2>Каталог игр</h2><p>Подборка бесплатных игр для компьютера</p></div></div>
+    <div class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="⌕  Найти игру..." aria-label="Поиск игр"></div>
+      <div class="filters">
+        <button class="filter active" data-filter="Все">Все</button>
+        <button class="filter" data-filter="Экшен">Экшен</button>
+        <button class="filter" data-filter="Гонки">Гонки</button>
+        <button class="filter" data-filter="Стратегия">Стратегия</button>
+      </div>
+    </div>
+    <div class="grid" id="games">
+      <article class="game" data-name="xonotic" data-category="Экшен">
+        <div class="cover" style="background:linear-gradient(135deg,#174e6c,#102334)"><i class="tag">Экшен</i><span>⚡</span></div>
+        <div class="game-body"><h3>Xonotic</h3><p>Быстрый аренный шутер с открытым исходным кодом и динамичными матчами.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="xonotic">Подробнее</button></div></div>
+      </article>
+      <article class="game" data-name="supertuxkart" data-category="Гонки">
+        <div class="cover" style="background:linear-gradient(135deg,#28613f,#172c27)"><i class="tag">Гонки</i><span>🏎️</span></div>
+        <div class="game-body"><h3>SuperTuxKart</h3><p>Весёлые аркадные гонки с трассами, бонусами и разными персонажами.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="supertuxkart">Подробнее</button></div></div>
+      </article>
+      <article class="game" data-name="0 a.d." data-category="Стратегия">
+        <div class="cover" style="background:linear-gradient(135deg,#76502c,#30251d)"><i class="tag">Стратегия</i><span>🏛️</span></div>
+        <div class="game-body"><h3>0 A.D.</h3><p>Историческая стратегия в реальном времени о древних цивилизациях.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="0ad">Подробнее</button></div></div>
+      </article>
+      <article class="game" data-name="the battle for wesnoth" data-category="Стратегия">
+        <div class="cover" style="background:linear-gradient(135deg,#5c477c,#25223a)"><i class="tag">Стратегия</i><span>🛡️</span></div>
+        <div class="game-body"><h3>The Battle for Wesnoth</h3><p>Пошаговая фэнтези-стратегия с кампаниями и тактическими сражениями.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="wesnoth">Подробнее</button></div></div>
+      </article>
+      <article class="game" data-name="openttd" data-category="Стратегия">
+        <div class="cover" style="background:linear-gradient(135deg,#52704a,#26372b)"><i class="tag">Стратегия</i><span>🚂</span></div>
+        <div class="game-body"><h3>OpenTTD</h3><p>Строй транспортную империю: железные дороги, маршруты и города.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="openttd">Подробнее</button></div></div>
+      </article>
+      <article class="game" data-name="mindustry" data-category="Экшен">
+        <div class="cover" style="background:linear-gradient(135deg,#52616b,#202a32)"><i class="tag">Экшен</i><span>⚙️</span></div>
+        <div class="game-body"><h3>Mindustry</h3><p>Строй производственные цепочки и защищай базу в tower-defense игре.</p><div class="meta"><b>Бесплатно</b><button class="details" data-game="mindustry">Подробнее</button></div></div>
+      </article>
+    </div>
+    <div class="empty" id="empty">Ничего не найдено. Попробуй изменить запрос.</div>
+  </section>
+
+  <section class="info" id="about">
+    <div class="info-card"><h3>🎮 О Game by h9ntosh</h3><p>Независимый каталог компьютерных игр. Здесь можно публиковать описания, системные требования, собственные обзоры и ссылки на легальные загрузки.</p></div>
+    <div class="info-card" id="rules"><h3>🔒 Безопасность и авторские права</h3><ul><li>Размещай игры только если у тебя есть право их распространять.</li><li>Для остальных игр добавляй ссылку на официальный сайт разработчика.</li><li>Не загружай неизвестные установщики и не обещай пользователям безопасность файлов, которые не проверял.</li></ul></div>
+  </section>
+</main>
+<footer><div class="wrap footerline"><span>© 2026 Game by h9ntosh</span><span>Неофициальный каталог. Права на игры принадлежат их авторам.</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog"><button class="close" id="close" aria-label="Закрыть">×</button><div class="eyebrow">ИНФОРМАЦИЯ ОБ ИГРЕ</div><h2 id="modalTitle"></h2><p id="modalText"></p><a class="primary" id="download" href="#" target="_blank" rel="noopener noreferrer">Официальный сайт ↗</a><div class="notice">Скачивай игру только с официальной страницы разработчика. Перед установкой проверь системные требования.</div></div>
+</div>
+<script>
+const data={
+ xonotic:{title:"Xonotic",text:"Бесплатный динамичный аренный шутер с открытым исходным кодом. На официальном сайте доступны версии для ПК.",url:"https://xonotic.org/"},
+ supertuxkart:{title:"SuperTuxKart",text:"Бесплатные аркадные гонки. На сайте проекта можно найти актуальную версию и инструкции по установке.",url:"https://supertuxkart.net/"},
+ "0ad":{title:"0 A.D.",text:"Историческая стратегия с открытым исходным кодом. Загружай сборку и читай новости на сайте проекта.",url:"https://play0ad.com/"},
+ wesnoth:{title:"The Battle for Wesnoth",text:"Бесплатная пошаговая фэнтези-стратегия с одиночными кампаниями и сетевой игрой.",url:"https://www.wesnoth.org/"},
+ openttd:{title:"OpenTTD",text:"Открытая транспортная стратегия, в которой можно строить и развивать собственную транспортную сеть.",url:"https://www.openttd.org/"},
+ mindustry:{title:"Mindustry",text:"Стратегия с элементами tower defense и строительством производственных цепочек. Проверь официальные варианты загрузки.",url:"https://mindustrygame.github.io/"}
+};
+const modal=document.getElementById("modal");
+document.querySelectorAll(".details").forEach(btn=>btn.addEventListener("click",()=>{
+ const game=data[btn.dataset.game];document.getElementById("modalTitle").textContent=game.title;
+ document.getElementById("modalText").textContent=game.text;document.getElementById("download").href=game.url;modal.classList.add("show");
+}));
+function closeModal(){modal.classList.remove("show")}
+document.getElementById("close").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+let active="Все";
+function filterGames(){
+ const q=document.getElementById("search").value.toLowerCase().trim();let shown=0;
+ document.querySelectorAll(".game").forEach(card=>{
+  const okCategory=active==="Все"||card.dataset.category===active;
+  const okSearch=(card.dataset.name+" "+card.innerText).toLowerCase().includes(q);
+  card.style.display=okCategory&&okSearch?"":"none";if(okCategory&&okSearch)shown++;
+ });
+ document.getElementById("empty").style.display=shown?"none":"block";
+}
+document.getElementById("search").addEventListener("input",filterGames);
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+ active=btn.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));filterGames();
+}));
+</script>
+</body></html>
